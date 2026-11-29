@@ -38,4 +38,5 @@ Route::middleware('empresa.key')->prefix('empresa')->group(function () {
     Route::get('/devices/{serial_number}', [DeviceStatusController::class, 'show']);
     Route::get('/agentes', [AgenteBiometricsController::class, 'index']);
     Route::get('/agentes/{idagente}', [AgenteBiometricsController::class, 'show'])->whereNumber('idagente');
+    Route::post('/agentes/{idagente}/admin', [AgenteBiometricsController::class, 'setAdmin'])->whereNumber('idagente');
 });

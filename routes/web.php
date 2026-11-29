@@ -74,6 +74,7 @@ Route::middleware(['auth'])
         Route::get('agentes/pull', 'pullAgentes')->name('agentes.pull');
         Route::post('agentes/runpull', 'runPullAgentes')->name('agentes.runpull');
         Route::post('agentes/runpurge', 'runPurgeRemoved')->name('agentes.runpurge');
+        Route::post('agentes/{agente}/admin', 'setAdmin')->name('agentes.admin');
     });
 
 // handshake

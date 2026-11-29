@@ -97,6 +97,18 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | Device administrators
+    |--------------------------------------------------------------------------
+    |
+    | admin_privilege  Pri value sent by Device::makeAdmin(). ZKTeco PUSH
+    |             firmware uses 14 for super administrator; some older models
+    |             expect 3 or 6 instead.
+    |
+    */
+    'admin_privilege' => (int) env('ADMS_ADMIN_PRIVILEGE', 14),
+
+    /*
+    |--------------------------------------------------------------------------
     | Face pull
     |--------------------------------------------------------------------------
     |

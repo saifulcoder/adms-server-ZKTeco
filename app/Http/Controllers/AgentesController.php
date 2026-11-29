@@ -8,6 +8,7 @@ use App\Models\Agente;
 use App\Models\FacePhoto;
 use App\Models\FaceTemplate;
 use App\Models\FingerprintTemplate;
+use App\Services\MakeAgentAdminService;
 use App\Services\SyncStationEmployeesService;
 use App\Services\RemoveStationEmployeesService;
 use Illuminate\Support\Facades\Log;
@@ -177,5 +178,32 @@ class AgentesController extends Controller
         ]));
 
         return redirect()->route('agentes.index', ['oficina_id' => $oficina->id]);
+    }
+
+    /**
+     * Make an agent a device administrator (admin=1) or a normal user again
+     * (admin=0) on every terminal of the agent's office.
+     */
+    public function setAdmin(Request $request, Agente $agente, MakeAgentAdminService $service)
+    {
+        $admin = $request->boolean('admin', true);
+        $result = $service->forAgent($agente, $admin);
+
+        Log::info('setAdmin: triggered from employee list', $result + [
+            'idagente' => $agente->idagente,
+            'admin' => $admin,
+            'triggered_by' => optional($request->user())->email ?? optional($request->user())->id,
+        ]);
+
+        $oficina = Oficina::where('idoficina', $agente->idoficina)
+            ->where('idempresa', $agente->idempresa)->first();
+
+        $key = $result['devices'] === 0
+            ? 'agentes.admin_no_devices'
+            : ($admin ? 'agentes.admin_granted' : 'agentes.admin_revoked');
+
+        return redirect()
+            ->route('agentes.index', $oficina ? ['oficina_id' => $oficina->id] : [])
+            ->with('status', __($key, ['name' => $agente->fullname, 'devices' => $result['devices']]));
     }
 }

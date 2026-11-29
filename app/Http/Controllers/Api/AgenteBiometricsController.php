@@ -8,6 +8,7 @@ use App\Models\Device;
 use App\Models\FacePhoto;
 use App\Models\FaceTemplate;
 use App\Models\FingerprintTemplate;
+use App\Services\MakeAgentAdminService;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -132,6 +133,43 @@ class AgenteBiometricsController extends Controller
     }
 
     /**
+     * POST /api/empresa/agentes/{idagente}/admin  {"admin": true|false, "idoficina"?: int}
+     *
+     * Queues a USERINFO update on the terminals of the agent's office(s) that
+     * makes the agent a device administrator (or a normal user again with
+     * admin=false). Applies to every office the agent belongs to unless
+     * idoficina narrows it down.
+     */
+    public function setAdmin(Request $request, string $idagente, MakeAgentAdminService $service): JsonResponse
+    {
+        $validated = $request->validate([
+            'admin' => 'sometimes|boolean',
+            'idoficina' => 'sometimes|integer',
+        ]);
+
+        $idempresa = $request->attributes->get('idempresa');
+        $admin = filter_var($validated['admin'] ?? true, FILTER_VALIDATE_BOOLEAN);
+
+        $agentes = Agente::where('idempresa', $idempresa)->where('idagente', $idagente)
+            ->when(isset($validated['idoficina']), fn ($q) => $q->where('idoficina', $validated['idoficina']))
+            ->orderBy('idoficina')->get();
+
+        abort_if($agentes->isEmpty(), 404, 'Agent not found.');
+
+        $offices = $agentes->map(fn (Agente $agente) => [
+            'idoficina' => (int) $agente->idoficina,
+        ] + $service->forAgent($agente, $admin))->values();
+
+        return response()->json([
+            'idagente' => (int) $idagente,
+            'admin' => $admin,
+            'devices' => $offices->sum('devices'),
+            'commands' => $offices->sum('commands'),
+            'offices' => $offices,
+        ], 202);
+    }
+
+    /**
      * Correlated EXISTS on a template table. The agent side is cast to text so
      * the comparison runs against the indexed string `pin` / `idempresa`
      * columns instead of converting every template row.
@@ -208,6 +246,7 @@ class AgenteBiometricsController extends Controller
                 'idoficina' => (int) $agente->idoficina,
                 'shortname' => $agente->shortname,
                 'fullname' => $agente->fullname,
+                'is_device_admin' => (bool) $agente->is_device_admin,
                 'has_fingerprint' => $f !== null,
                 'has_face' => $t !== null || $p !== null,
                 'fingerprint' => [

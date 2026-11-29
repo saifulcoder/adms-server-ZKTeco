@@ -39,4 +39,13 @@ return [
     'face' => 'Rostro',
     'biometrics_pulled' => 'Obtenida (:count)',
     'biometrics_none' => 'Sin obtener',
+    'device_admin' => 'Admin del dispositivo',
+    'is_admin' => 'Admin',
+    'make_admin' => 'Hacer admin',
+    'remove_admin' => 'Quitar admin',
+    'make_admin_confirm' => '¿Hacer a :name administrador en los dispositivos de esta estación?',
+    'remove_admin_confirm' => '¿Quitar los permisos de administrador a :name en los dispositivos de esta estación?',
+    'admin_granted' => ':name será administrador en :devices dispositivo(s) en su próxima sincronización.',
+    'admin_revoked' => ':name será usuario normal en :devices dispositivo(s) en su próxima sincronización.',
+    'admin_no_devices' => 'Guardado para :name, pero su estación aún no tiene dispositivos registrados; se aplicará cuando se carguen los dispositivos.',
 ];

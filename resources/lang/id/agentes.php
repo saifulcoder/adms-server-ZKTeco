@@ -39,4 +39,13 @@ return [
     'face' => 'Wajah',
     'biometrics_pulled' => 'Sudah diambil (:count)',
     'biometrics_none' => 'Belum diambil',
+    'device_admin' => 'Admin perangkat',
+    'is_admin' => 'Admin',
+    'make_admin' => 'Jadikan admin',
+    'remove_admin' => 'Hapus admin',
+    'make_admin_confirm' => 'Jadikan :name administrator di perangkat stasiun ini?',
+    'remove_admin_confirm' => 'Hapus hak administrator :name di perangkat stasiun ini?',
+    'admin_granted' => ':name akan menjadi administrator di :devices perangkat pada sinkronisasi berikutnya.',
+    'admin_revoked' => ':name akan menjadi pengguna biasa di :devices perangkat pada sinkronisasi berikutnya.',
+    'admin_no_devices' => 'Disimpan untuk :name, tetapi belum ada perangkat terdaftar untuk stasiunnya; akan diterapkan saat perangkat diisi.',
 ];

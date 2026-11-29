@@ -21,10 +21,12 @@ class Agente extends Model
         'fullname',
         'fingerprint_data',
         'device_removal_queued_at',
+        'is_device_admin',
     ];
 
     protected $casts = [
         'device_removal_queued_at' => 'datetime',
+        'is_device_admin' => 'boolean',
     ];
 
     public function oficina()

@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
+use App\Models\Agente;
 use App\Models\Command;
 use App\Models\Oficina;
 use App\Models\Attendance;
@@ -121,6 +122,37 @@ class Device extends Model
         } catch (\Exception $e) {
             // log the error
             \Log::error($e->getMessage());
+            return 0;
+        }
+    }
+
+    /**
+     * Grant (or revoke) device administrator rights for the given employees.
+     *
+     * Re-sends each user's USERINFO record on this device only, with Pri set
+     * to the admin level (config adms.admin_privilege, 14 = super
+     * administrator) or back to 0. This does not change the stored
+     * is_device_admin flag, so a later populate() reverts it to whatever the
+     * flag says; use MakeAgentAdminService to change it for good.
+     *
+     * @param \App\Models\Agente|iterable<\App\Models\Agente> $employees
+     * @return int commands queued
+     */
+    public function makeAdmin($employees, bool $admin = true)
+    {
+        if ($employees instanceof Agente) {
+            $employees = [$employees];
+        }
+
+        $privilege = $admin
+            ? PopulateEmployeesService::adminPrivilege()
+            : PopulateEmployeesService::PRIVILEGE_USER;
+
+        try {
+            $service = new PopulateEmployeesService($this);
+            return $service->run(collect($employees), $privilege);
+        } catch (\Exception $e) {
+            \Log::error('makeAdmin failed: ' . $e->getMessage(), ['device_id' => $this->id]);
             return 0;
         }
     }

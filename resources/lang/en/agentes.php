@@ -39,4 +39,13 @@ return [
     'face' => 'Face',
     'biometrics_pulled' => 'Pulled (:count)',
     'biometrics_none' => 'Not pulled',
+    'device_admin' => 'Device admin',
+    'is_admin' => 'Admin',
+    'make_admin' => 'Make admin',
+    'remove_admin' => 'Remove admin',
+    'make_admin_confirm' => 'Make :name an administrator on this office\'s devices?',
+    'remove_admin_confirm' => 'Remove administrator rights from :name on this office\'s devices?',
+    'admin_granted' => ':name will become an administrator on :devices device(s) at their next sync.',
+    'admin_revoked' => ':name will become a normal user on :devices device(s) at their next sync.',
+    'admin_no_devices' => 'Saved for :name, but no devices are registered for their office yet; it will apply when the office\'s devices are populated.',
 ];

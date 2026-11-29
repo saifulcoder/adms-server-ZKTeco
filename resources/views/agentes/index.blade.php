@@ -114,6 +114,7 @@
                     <th>{{ __('agentes.fingerprints') }}</th>
                     <th>{{ __('agentes.face') }}</th>
                     <th>{{ __('agentes.last_update') }}</th>
+                    <th>{{ __('agentes.device_admin') }}</th>
                 </tr>
             </thead>
             <tbody>
@@ -144,6 +145,24 @@
                             @endif
                         </td>
                         <td>{{ $agente->updated_at }}</td>
+                        <td class="text-nowrap" data-order="{{ $agente->is_device_admin ? 1 : 0 }}">
+                            @if($agente->is_device_admin)
+                                <span class="badge bg-primary me-1">{{ __('agentes.is_admin') }}</span>
+                                <form method="POST" action="{{ route('agentes.admin', $agente) }}" class="d-inline"
+                                      onsubmit="return confirm(@js(__('agentes.remove_admin_confirm', ['name' => $agente->fullname])));">
+                                    @csrf
+                                    <input type="hidden" name="admin" value="0">
+                                    <button type="submit" class="btn btn-sm btn-outline-secondary">{{ __('agentes.remove_admin') }}</button>
+                                </form>
+                            @else
+                                <form method="POST" action="{{ route('agentes.admin', $agente) }}" class="d-inline"
+                                      onsubmit="return confirm(@js(__('agentes.make_admin_confirm', ['name' => $agente->fullname])));">
+                                    @csrf
+                                    <input type="hidden" name="admin" value="1">
+                                    <button type="submit" class="btn btn-sm btn-outline-primary">{{ __('agentes.make_admin') }}</button>
+                                </form>
+                            @endif
+                        </td>
                     </tr>
                 @endforeach
             </tbody>
