@@ -1,0 +1,76 @@
+<?php
+
+return [
+    'title' => 'Perangkat',
+    'create_device' => 'Buat Perangkat',
+    'edit_device' => 'Edit Perangkat',
+    'monitor_status' => 'Status Monitor',
+    'update_selected' => 'Perbarui yang Dipilih',
+    'restart' => 'Restart',
+    'restart_confirm' => 'Apakah Anda yakin ingin me-restart perangkat ini?',
+    
+    // Table headers
+    'id' => 'ID Jam',
+    'oficina' => 'Kantor Cabang',
+    'ubicacion' => 'Lokasi',
+    'location' => 'Lokasi',
+    'online' => 'Online',
+    'last_attendance' => 'Kehadiran Terakhir',
+    'desfases_hoy' => 'Masalah hari ini',
+    'today_issues' => 'Masalah Hari Ini',
+    
+    // Form fields
+    'device_name' => 'Nama Perangkat',
+    'device_id' => 'ID Perangkat',
+    'ip_address' => 'Alamat IP',
+    'port' => 'Port',
+    'serial_number' => 'Nomor Seri',
+    
+    // Messages
+    'created_successfully' => 'Perangkat berhasil dibuat.',
+    'updated_successfully' => 'Perangkat berhasil diperbarui.',
+    'deleted_successfully' => 'Perangkat berhasil dihapus.',
+    'restart_successfully' => 'Perintah restart berhasil dikirim.',
+    'error_creating' => 'Gagal membuat perangkat.',
+    'error_updating' => 'Gagal memperbarui perangkat.',
+    'error_deleting' => 'Gagal menghapus perangkat.',
+    'error_restarting' => 'Gagal me-restart perangkat.',
+    
+    // Device log
+    'device_log_title' => 'Log Perangkat',
+    'finger_log_title' => 'Log Sidik Jari',
+    'fingerprints_title' => 'Sidik Jari',
+    'activity_title' => 'Aktivitas Perangkat',
+    'monitor_title' => 'Monitor Perangkat',
+
+    // Tarik / kirim sidik jari
+    'device' => 'Perangkat',
+    'filter' => 'Filter',
+    'all_offices' => 'Semua kantor',
+    'device_not_found' => 'Perangkat tidak ditemukan.',
+    'offline_warning' => 'offline',
+    'employee_pin' => 'PIN Karyawan',
+    'employee_name' => 'Nama',
+    'finger' => 'Jari',
+    'template_size' => 'Ukuran template',
+    'valid' => 'Valid',
+    'source' => 'Sumber',
+    'captured_at' => 'Diambil',
+    'no_templates_yet' => 'Belum ada template sidik jari. Antrekan penarikan untuk memintanya dari terminal.',
+    'fingerprints_captured' => 'Sidik jari terkumpul',
+    'pull_fingerprints' => 'Tarik sidik jari',
+    'push_fingerprints' => 'Kirim sidik jari',
+    'queue_pull' => 'Antrekan penarikan',
+    'pull_mode' => 'Yang ditarik',
+    'pull_mode_bulk' => 'Semua yang ada di perangkat',
+    'pull_mode_bulk_help' => 'Mengirim perintah CHECK dan satu kueri per jenis wajah. Cocok untuk terminal yang sudah terdaftar di lapangan.',
+    'pull_mode_roster' => 'Semua karyawan di kantor ini',
+    'pull_mode_roster_help' => 'Satu kueri per karyawan per jari. Presisi, tetapi mengantrekan banyak perintah.',
+    'pull_mode_pin' => 'Satu karyawan',
+    'pull_mode_pin_help' => 'Menanyakan sepuluh slot jari untuk satu PIN.',
+    'pull_explainer' => 'Template tidak langsung datang. Perintah menunggu di antrean sampai terminal menghubungi server, lalu template diunggah - biasanya dalam satu menit jika perangkat online.',
+    'pull_queued' => ':count perintah diantrekan untuk :device. Template akan muncul di sini saat terminal menjawab.',
+    'pull_nothing_queued' => 'Tidak ada yang diantrekan - penarikan yang sama masih menunggu untuk perangkat itu.',
+    'push_queued' => ':count sidik jari diantrekan untuk :device.',
+    'push_nothing_queued' => 'Tidak ada yang dikirim - perangkat sudah punya semua template (:skipped terkini).',
+];

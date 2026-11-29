@@ -1,0 +1,76 @@
+<?php
+
+return [
+    'title' => 'Dispositivos',
+    'create_device' => 'Crear Dispositivo',
+    'edit_device' => 'Editar Dispositivo',
+    'monitor_status' => 'Estado del Monitor',
+    'update_selected' => 'Actualizar Seleccionados',
+    'restart' => 'Reiniciar',
+    'restart_confirm' => '¿Está seguro de que desea reiniciar este dispositivo?',
+    
+    // Table headers
+    'id' => 'ID Reloj',
+    'oficina' => 'Oficina',
+    'ubicacion' => 'Ubicación',
+    'location' => 'Ubicación',
+    'online' => 'En línea',
+    'last_attendance' => 'Última Asistencia',
+    'desfases_hoy' => 'Desfases hoy',
+    'today_issues' => 'Problemas de hoy',
+    
+    // Form fields
+    'device_name' => 'Nombre del Dispositivo',
+    'device_id' => 'ID del Dispositivo',
+    'ip_address' => 'Dirección IP',
+    'port' => 'Puerto',
+    'serial_number' => 'Número de Serie',
+    
+    // Messages
+    'created_successfully' => 'Dispositivo creado exitosamente.',
+    'updated_successfully' => 'Dispositivo actualizado exitosamente.',
+    'deleted_successfully' => 'Dispositivo eliminado exitosamente.',
+    'restart_successfully' => 'Comando de reinicio enviado exitosamente.',
+    'error_creating' => 'Error al crear dispositivo.',
+    'error_updating' => 'Error al actualizar dispositivo.',
+    'error_deleting' => 'Error al eliminar dispositivo.',
+    'error_restarting' => 'Error al reiniciar dispositivo.',
+    
+    // Device log
+    'device_log_title' => 'Registro de Dispositivo',
+    'finger_log_title' => 'Registro de Huella',
+    'fingerprints_title' => 'Huellas Digitales',
+    'activity_title' => 'Actividad del Dispositivo',
+    'monitor_title' => 'Monitor de Dispositivo',
+
+    // Descarga / envio de huellas
+    'device' => 'Biométrico',
+    'filter' => 'Filtrar',
+    'all_offices' => 'Todas las oficinas',
+    'device_not_found' => 'Biométrico no encontrado.',
+    'offline_warning' => 'sin conexión',
+    'employee_pin' => 'PIN del empleado',
+    'employee_name' => 'Nombre',
+    'finger' => 'Dedo',
+    'template_size' => 'Tamaño de plantilla',
+    'valid' => 'Válida',
+    'source' => 'Origen',
+    'captured_at' => 'Capturada',
+    'no_templates_yet' => 'Aún no se han capturado huellas. Encole una descarga para pedírselas a un biométrico.',
+    'fingerprints_captured' => 'Huellas capturadas',
+    'pull_fingerprints' => 'Descargar huellas',
+    'push_fingerprints' => 'Enviar huellas',
+    'queue_pull' => 'Encolar descarga',
+    'pull_mode' => 'Qué descargar',
+    'pull_mode_bulk' => 'Todo lo que tenga el biométrico',
+    'pull_mode_bulk_help' => 'Envía un comando CHECK y una consulta por tipo de rostro. Ideal para un equipo que ya venía enrolado en campo.',
+    'pull_mode_roster' => 'Todos los empleados de esta oficina',
+    'pull_mode_roster_help' => 'Una consulta por empleado y por dedo. Preciso, pero encola muchos comandos.',
+    'pull_mode_pin' => 'Un empleado',
+    'pull_mode_pin_help' => 'Consulta los diez dedos de un solo PIN.',
+    'pull_explainer' => 'Las huellas no llegan de inmediato. El comando espera en la cola hasta que el biométrico consulte al servidor, y las plantillas se suben después: normalmente en menos de un minuto si el equipo está en línea.',
+    'pull_queued' => ':count comando(s) encolado(s) para :device. Las huellas aparecerán aquí conforme el biométrico responda.',
+    'pull_nothing_queued' => 'No se encoló nada: ya hay una descarga idéntica pendiente para ese biométrico.',
+    'push_queued' => ':count huella(s) encolada(s) para :device.',
+    'push_nothing_queued' => 'Nada que enviar: el biométrico ya tiene todas las plantillas guardadas (:skipped al día).',
+];
